@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mechanic Dashboard - RoadAssist</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mechanic-dashboard.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fa-solid fa-road"></i>
+                <span>Road<span>Assist</span></span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="mechanic-dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="#available-requests">Available Requests</a></li>
+                <li><a href="#my-jobs">My Jobs</a></li>
+                <li><a href="#mechanic-map-section">Service Map</a></li>
+                <li><a href="#support">Support</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <button type="button" onclick="logoutMechanic()" class="mechanic-logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="mechanic-hero">
+        <div class="mechanic-hero-overlay"></div>
+
+        <div class="mechanic-hero-content">
+            <div class="mechanic-badge">
+                <i class="fa-solid fa-user-gear"></i>
+                Mechanic Service Dashboard
+            </div>
+
+            <h1>Manage Roadside Assistance Jobs</h1>
+
+            <p>
+                View emergency requests from users, accept service jobs, update job status,
+                and manage roadside assistance support professionally.
+            </p>
+
+            <div class="mechanic-hero-buttons">
+                <a href="#available-requests" class="mechanic-primary-btn">
+                    <i class="fa-solid fa-bell"></i>
+                    View Requests
+                </a>
+
+                <a href="#my-jobs" class="mechanic-outline-btn">
+                    <i class="fa-solid fa-briefcase"></i>
+                    My Accepted Jobs
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mechanic Stats -->
+    <section class="mechanic-stats-section">
+        <div class="mechanic-stats-container">
+
+            <div class="mechanic-stat-card">
+                <div class="mechanic-stat-icon blue">
+                    <i class="fa-solid fa-bell"></i>
+                </div>
+                <div>
+                    <h3 id="availableCount">0</h3>
+                    <p>Available Requests</p>
+                </div>
+            </div>
+
+            <div class="mechanic-stat-card">
+                <div class="mechanic-stat-icon orange">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <div>
+                    <h3 id="acceptedCount">0</h3>
+                    <p>Accepted Jobs</p>
+                </div>
+            </div>
+
+            <div class="mechanic-stat-card">
+                <div class="mechanic-stat-icon green">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div>
+                    <h3 id="completedCount">0</h3>
+                    <p>Completed Jobs</p>
+                </div>
+            </div>
+
+            <div class="mechanic-stat-card">
+                <div class="mechanic-stat-icon red">
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <div>
+                    <h3>4.8</h3>
+                    <p>Service Rating</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Profile & Actions -->
+    <section class="mechanic-profile-section">
+        <div class="mechanic-profile-container">
+
+            <div class="mechanic-profile-card">
+                <div class="profile-icon">
+                    <i class="fa-solid fa-user-gear"></i>
+                </div>
+
+                <div>
+                    <h2 id="mechanicName">Demo Mechanic</h2>
+                    <p>RoadAssist Verified Service Provider</p>
+
+                    <div class="profile-tags">
+                        <span><i class="fa-solid fa-wrench"></i> Tyre Support</span>
+                        <span><i class="fa-solid fa-car-battery"></i> Battery</span>
+                        <span><i class="fa-solid fa-truck-pickup"></i> Towing</span>
+                        <span><i class="fa-solid fa-gas-pump"></i> Fuel Help</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mechanic-action-card">
+                <h3>Service Status</h3>
+                <p>Keep your availability active so users can get support quickly.</p>
+
+                <div class="availability-box">
+                    <span id="availabilityText">Available for Jobs</span>
+
+                    <button onclick="toggleAvailability()" id="availabilityBtn">
+                        Set Busy
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Available Requests -->
+    <section class="available-section" id="available-requests">
+        <div class="mechanic-section-heading">
+            <span>Emergency Requests</span>
+            <h2>Available Roadside Requests</h2>
+            <p>
+                These are user requests waiting for a mechanic. Accept a job to start service.
+            </p>
+        </div>
+
+        <div id="availableRequests" class="request-grid">
+            <p class="loading-text">Loading available requests...</p>
+        </div>
+    </section>
+
+    <!-- My Jobs -->
+    <section class="my-jobs-section" id="my-jobs">
+        <div class="mechanic-section-heading">
+            <span>My Work</span>
+            <h2>Accepted & Completed Jobs</h2>
+            <p>
+                Update job status as you move toward the customer and complete the service.
+            </p>
+        </div>
+
+        <div id="mechanicJobs" class="request-grid">
+            <p class="loading-text">Loading your jobs...</p>
+        </div>
+    </section>
+
+    <!-- Mechanic Map -->
+    <section class="mechanic-map-section" id="mechanic-map-section">
+        <div class="mechanic-map-container">
+
+            <div class="mechanic-map-info">
+                <span>Service Area</span>
+                <h2>Nearby Service Request Map</h2>
+                <p>
+                    View major RoadAssist service cities and your current mechanic location.
+                    You can also search a city to check service area.
+                </p>
+
+                <div class="mechanic-map-search">
+                    <input type="text" id="mechanicMapSearch" placeholder="Search city e.g. Kolkata, Delhi">
+                    <button onclick="searchMechanicMapLocation()">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Search
+                    </button>
+                </div>
+
+                <div class="mechanic-map-buttons">
+                    <button onclick="mechanicMapIndiaView()">
+                        <i class="fa-solid fa-map"></i>
+                        View India
+                    </button>
+
+                    <button onclick="detectMechanicCurrentLocation()">
+                        <i class="fa-solid fa-location-crosshairs"></i>
+                        My Location
+                    </button>
+                </div>
+            </div>
+
+            <div class="mechanic-map-card">
+                <div id="mechanicMap"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Guidelines -->
+    <section class="mechanic-guidelines-section">
+        <div class="mechanic-section-heading">
+            <span>Service Guidelines</span>
+            <h2>Professional Mechanic Guidelines</h2>
+            <p>Follow these points while handling roadside assistance requests.</p>
+        </div>
+
+        <div class="guidelines-grid">
+
+            <div class="guideline-card">
+                <i class="fa-solid fa-phone-volume"></i>
+                <h3>Contact User Quickly</h3>
+                <p>After accepting a request, contact the user and confirm the location.</p>
+            </div>
+
+            <div class="guideline-card">
+                <i class="fa-solid fa-location-dot"></i>
+                <h3>Use Accurate Route</h3>
+                <p>Open the user's location in Google Maps and reach safely.</p>
+            </div>
+
+            <div class="guideline-card">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>Maintain Safety</h3>
+                <p>Use safety cones, hazard lights, and roadside precautions.</p>
+            </div>
+
+            <div class="guideline-card">
+                <i class="fa-solid fa-clipboard-check"></i>
+                <h3>Update Job Status</h3>
+                <p>Keep status updated: Accepted, On the Way, and Completed.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Support -->
+    <section class="mechanic-support-section" id="support">
+        <div class="mechanic-support-container">
+
+            <div>
+                <span>RoadAssist Support</span>
+                <h2>Need Help Managing Jobs?</h2>
+                <p>
+                    Contact RoadAssist support if you face issues with requests,
+                    user location, job status, or service verification.
+                </p>
+            </div>
+
+            <div class="mechanic-support-card">
+                <h3>Support Contact</h3>
+                <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
+                <p><i class="fa-solid fa-envelope"></i> support@roadassist.com</p>
+                <p><i class="fa-solid fa-clock"></i> Available 24/7</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 RoadAssist. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Leaflet Map JS -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <script src="js/script.js"></script>
+    <script src="js/mechanic-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - RoadAssist</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/register.css">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fa-solid fa-road"></i>
+                <span>Road<span>Assist</span></span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About Us</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#how-it-works">How It Works</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <a href="login.html" class="login-btn">Login</a>
+                <a href="register.html" class="register-btn">Register</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Register Page -->
+    <section class="register-page">
+
+        <!-- Left Info Section -->
+        <div class="register-left">
+            <div class="register-overlay"></div>
+
+            <div class="register-left-content">
+                <div class="register-badge">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Join RoadAssist Network
+                </div>
+
+                <h1>Create Your RoadAssist Account</h1>
+
+                <p>
+                    Register as a vehicle owner to request emergency help, or join as a mechanic
+                    to provide reliable roadside assistance services to nearby users.
+                </p>
+
+                <div class="benefit-list">
+                    <div class="benefit-box">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <h3>GPS-Based Support</h3>
+                            <p>Share your current location instantly during emergencies.</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit-box">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                        <div>
+                            <h3>Mechanic Network</h3>
+                            <p>Connect with trusted mechanics and roadside service providers.</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit-box">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <div>
+                            <h3>Secure Access</h3>
+                            <p>Your account information and service records stay protected.</p>
+                        </div>
+                    </div>
+
+                    <div class="benefit-box">
+                        <i class="fa-solid fa-star"></i>
+                        <div>
+                            <h3>Review System</h3>
+                            <p>Ratings and reviews help maintain trust and service quality.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Form Section -->
+        <div class="register-right">
+            <div class="register-card">
+
+                <div class="register-card-header">
+                    <div class="register-icon">
+                        <i class="fa-solid fa-id-card"></i>
+                    </div>
+
+                    <h2>Registration</h2>
+                    <p>Create your account and choose your role to continue.</p>
+                </div>
+
+                <div class="role-info">
+                    <div>
+                        <i class="fa-solid fa-user"></i>
+                        <span>User: Request roadside help</span>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-user-gear"></i>
+                        <span>Mechanic: Accept service jobs</span>
+                    </div>
+                </div>
+
+                <form onsubmit="registerUser(event)" class="register-form">
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>Full Name</label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-user"></i>
+                                <input type="text" id="name" placeholder="Enter your full name" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Phone Number</label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-phone"></i>
+                                <input type="text" id="phone" placeholder="Enter phone number" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <div class="input-box">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" id="email" placeholder="Enter your email address" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Password</label>
+                        <div class="input-box">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="password" placeholder="Create a strong password" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Register As</label>
+                        <div class="input-box">
+                            <i class="fa-solid fa-users"></i>
+                            <select id="role" onchange="toggleMechanicFields()" required>
+                                <option value="user">User / Vehicle Owner</option>
+                                <option value="mechanic">Mechanic / Service Provider</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Mechanic Fields -->
+                    <div id="mechanicFields" class="mechanic-fields">
+                        <div class="mechanic-title">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                            <span>Mechanic Service Details</span>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Service Type</label>
+                                <div class="input-box">
+                                    <i class="fa-solid fa-toolbox"></i>
+                                    <input type="text" id="serviceType" placeholder="Tyre, Battery, Towing">
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label>Experience</label>
+                                <div class="input-box">
+                                    <i class="fa-solid fa-briefcase"></i>
+                                    <input type="text" id="experience" placeholder="Example: 3 years">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>Latitude</label>
+                                <div class="input-box">
+                                    <i class="fa-solid fa-location-crosshairs"></i>
+                                    <input type="text" id="latitude" placeholder="Latitude">
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label>Longitude</label>
+                                <div class="input-box">
+                                    <i class="fa-solid fa-map-pin"></i>
+                                    <input type="text" id="longitude" placeholder="Longitude">
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" class="detect-btn" onclick="getMechanicLocation()">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Detect Mechanic Location
+                        </button>
+                    </div>
+
+                    <div class="terms-box">
+                        <label>
+                            <input type="checkbox" required>
+                            I agree to the RoadAssist terms, privacy policy, and service guidelines.
+                        </label>
+                    </div>
+
+                    <button type="submit" class="register-submit-btn">
+                        Create Account <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <div class="register-divider">
+                    <span>Already registered?</span>
+                </div>
+
+                <a href="login.html" class="login-account-btn">
+                    Login to Existing Account
+                </a>
+
+                <p class="back-home">
+                    <a href="index.html">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Back to Home
+                    </a>
+                </p>
+
+            </div>
+        </div>
+
+    </section>
+
+    <script src="js/script.js"></script>
+    <!-- <script src="./js/test-auth.js"></script> -->
+
+    <script>
+        function toggleMechanicFields() {
+            const role = document.getElementById("role")?.value;
+            const mechanicFields = document.getElementById("mechanicFields");
+
+            if (mechanicFields) {
+                mechanicFields.style.display = role === "mechanic" ? "block" : "none";
+            }
+        }
+    </script>
+</body>
+
+</html>

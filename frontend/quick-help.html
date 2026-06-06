@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Help - RoadAssist</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/quick-help.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fa-solid fa-road"></i>
+                <span>Road<span>Assist</span></span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="user-dashboard.html">Dashboard</a></li>
+                <li><a href="request-help.html">Request Help</a></li>
+                <li><a href="user-dashboard.html#service-map">Service Map</a></li>
+                <li><a href="user-dashboard.html#my-requests">My Requests</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <button type="button" onclick="logoutUser()" class="logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <section class="quick-help-page">
+
+        <div class="quick-help-left">
+            <div class="quick-help-badge">
+                <i class="fa-solid fa-bolt"></i>
+                Quick Emergency Request
+            </div>
+
+            <h1 id="serviceTitle">Quick Roadside Help</h1>
+
+            <p id="serviceDescription">
+                Fill the details below and submit your request. RoadAssist will save
+                your request and help you track the service status.
+            </p>
+
+            <div class="quick-info-grid">
+                <div>
+                    <i class="fa-solid fa-location-dot"></i>
+                    <h3>Location Based</h3>
+                    <p>Use GPS or enter your location manually.</p>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-clock"></i>
+                    <h3>Fast Request</h3>
+                    <p>Create emergency help requests quickly.</p>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-user-gear"></i>
+                    <h3>Mechanic Support</h3>
+                    <p>Nearby mechanics can accept your request.</p>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h3>Safe Tracking</h3>
+                    <p>Track your request status from dashboard.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="quick-help-right">
+            <div class="quick-request-card">
+
+                <div class="quick-card-header">
+                    <div class="quick-card-icon">
+                        <i id="serviceIcon" class="fa-solid fa-screwdriver-wrench"></i>
+                    </div>
+
+                    <h2>Request Details</h2>
+                    <p>Enter your contact and location details.</p>
+                </div>
+
+                <form onsubmit="submitQuickHelp(event)">
+
+                    <div class="input-group">
+                        <label>Selected Service</label>
+                        <div class="input-box">
+                            <i class="fa-solid fa-toolbox"></i>
+                            <input type="text" id="selectedService" readonly>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Phone Number</label>
+                        <div class="input-box">
+                            <i class="fa-solid fa-phone"></i>
+                            <input type="text" id="quickPhone" placeholder="Enter phone number" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Your Current Location</label>
+                        <div class="input-box">
+                            <i class="fa-solid fa-map-pin"></i>
+                            <input type="text" id="quickLocation" placeholder="Enter your location or use GPS" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>Latitude</label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-location-crosshairs"></i>
+                                <input type="text" id="quickLatitude" placeholder="Latitude">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Longitude</label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                                <input type="text" id="quickLongitude" placeholder="Longitude">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="detectQuickLocation()" class="detect-location-btn">
+                        <i class="fa-solid fa-location-dot"></i>
+                        Detect My Location
+                    </button>
+
+                    <div class="input-group">
+                        <label>Problem Details</label>
+                        <textarea id="quickDescription" placeholder="Describe your problem briefly"></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-help-btn">
+                        Submit Help Request
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </form>
+
+                <a href="user-dashboard.html" class="back-dashboard-link">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back to Dashboard
+                </a>
+
+            </div>
+        </div>
+
+    </section>
+
+    <script src="js/script.js"></script>
+    <script src="js/quick-help.js"></script>
+</body>
+
+</html>

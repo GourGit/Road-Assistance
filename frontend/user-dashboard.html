@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - RoadAssist</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/user-dashboard.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fa-solid fa-road"></i>
+                <span>Road<span>Assist</span></span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="user-dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="request-help.html">Request Help</a></li>
+                <li><a href="#service-map">Service Map</a></li>
+                <li><a href="#my-requests">My Requests</a></li>
+                <li><a href="#support">Support</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <a href="#" onclick="logoutUser()" class="logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Dashboard Hero -->
+    <section class="user-dashboard-hero">
+        <div class="dashboard-overlay"></div>
+
+        <div class="dashboard-hero-content">
+            <div class="dashboard-badge">
+                <i class="fa-solid fa-shield-heart"></i>
+                User Dashboard
+            </div>
+
+            <h1>Welcome to RoadAssist</h1>
+
+            <p>
+                Request roadside assistance, track your service status, find available
+                service areas across India, and connect with nearby mechanics during emergencies.
+            </p>
+
+            <div class="dashboard-hero-buttons">
+                <a href="request-help.html" class="primary-dashboard-btn">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    Request Emergency Help
+                </a>
+
+                <a href="#service-map" class="outline-dashboard-btn">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    View Service Map
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-section">
+        <div class="stats-container">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                </div>
+                <div>
+                    <h3 id="totalRequests">0</h3>
+                    <p>Total Requests</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+                <div>
+                    <h3 id="pendingRequestsCount">0</h3>
+                    <p>Pending Requests</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div>
+                    <h3 id="completedRequestsCount">0</h3>
+                    <p>Completed Services</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon red">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <div>
+                    <h3>24/7</h3>
+                    <p>Emergency Support</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Quick Services -->
+    <section class="dashboard-services">
+        <div class="dashboard-section-heading">
+            <span>Quick Services</span>
+            <h2>What Help Do You Need?</h2>
+            <p>Select a service and request emergency help from nearby mechanics.</p>
+        </div>
+
+        <div class="dashboard-services-grid">
+
+            <div class="dashboard-service-card" onclick="openQuickHelp('Tyre Puncture')">
+                <i class="fa-solid fa-circle-dot"></i>
+                <h3>Tyre Puncture</h3>
+                <p>Get quick support for flat tyre repair or tyre replacement.</p>
+                <button class="service-action-btn">Request Now</button>
+            </div>
+
+            <div class="dashboard-service-card" onclick="openQuickHelp('Battery Jump Start')">
+                <i class="fa-solid fa-car-battery"></i>
+                <h3>Battery Jump Start</h3>
+                <p>Request help if your vehicle battery is dead.</p>
+                <button class="service-action-btn">Request Now</button>
+            </div>
+
+            <div class="dashboard-service-card" onclick="openQuickHelp('Towing Service')">
+                <i class="fa-solid fa-truck-pickup"></i>
+                <h3>Towing Service</h3>
+                <p>Move your vehicle safely to a nearby garage.</p>
+                <button class="service-action-btn">Request Now</button>
+            </div>
+
+            <div class="dashboard-service-card" onclick="openQuickHelp('Fuel Shortage')">
+                <i class="fa-solid fa-gas-pump"></i>
+                <h3>Fuel Shortage</h3>
+                <p>Request emergency fuel help in remote or unknown areas.</p>
+                <button class="service-action-btn">Request Now</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- India Service Map -->
+    <section class="map-section" id="service-map">
+        <div class="map-container">
+
+            <div class="map-info">
+                <span>Service Availability</span>
+                <h2>RoadAssist Service Coverage Across India</h2>
+
+                <p>
+                    Search any city or location in India to check service availability.
+                    The map smoothly moves and zooms into the searched location.
+                </p>
+
+                <div class="map-search-box">
+                    <input type="text" id="mapSearchInput" placeholder="Search city e.g. Kolkata, Delhi, Mumbai">
+                    <button onclick="searchLocationOnMap()">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Search
+                    </button>
+                </div>
+
+                <div class="map-actions">
+                    <button onclick="zoomToIndia()">
+                        <i class="fa-solid fa-map"></i>
+                        View India
+                    </button>
+
+                    <button onclick="locateUserOnMap()">
+                        <i class="fa-solid fa-location-crosshairs"></i>
+                        My Location
+                    </button>
+                </div>
+
+                <div class="available-cities">
+                    <h3>Major Available Service Areas</h3>
+
+                    <div class="city-tags">
+                        <button onclick="flyToCity('Kolkata')">Kolkata</button>
+                        <button onclick="flyToCity('Delhi')">Delhi</button>
+                        <button onclick="flyToCity('Mumbai')">Mumbai</button>
+                        <button onclick="flyToCity('Bengaluru')">Bengaluru</button>
+                        <button onclick="flyToCity('Chennai')">Chennai</button>
+                        <button onclick="flyToCity('Hyderabad')">Hyderabad</button>
+                        <button onclick="flyToCity('Pune')">Pune</button>
+                        <button onclick="flyToCity('Ahmedabad')">Ahmedabad</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="map-card">
+                <div id="indiaMap"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- My Requests -->
+    <section class="requests-section" id="my-requests">
+        <div class="dashboard-section-heading">
+            <span>Request History</span>
+            <h2>My Service Requests</h2>
+            <p>Track your roadside assistance request status and review completed services.</p>
+        </div>
+
+        <div id="userRequests" class="requests-list">
+            <p class="loading-text">Loading your requests...</p>
+        </div>
+    </section>
+
+    <!-- Safety Tips -->
+    <section class="tips-section">
+        <div class="dashboard-section-heading">
+            <span>Safety Guidelines</span>
+            <h2>What To Do During A Breakdown?</h2>
+            <p>Follow these safety steps while waiting for roadside assistance.</p>
+        </div>
+
+        <div class="tips-grid">
+
+            <div class="tip-card">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <h3>Turn On Hazard Lights</h3>
+                <p>Use hazard lights immediately to alert other vehicles.</p>
+            </div>
+
+            <div class="tip-card">
+                <i class="fa-solid fa-road"></i>
+                <h3>Move To A Safe Spot</h3>
+                <p>Park on the roadside shoulder away from moving traffic.</p>
+            </div>
+
+            <div class="tip-card">
+                <i class="fa-solid fa-location-dot"></i>
+                <h3>Share Accurate Location</h3>
+                <p>Allow GPS access so the mechanic can reach you faster.</p>
+            </div>
+
+            <div class="tip-card">
+                <i class="fa-solid fa-phone-volume"></i>
+                <h3>Keep Phone Available</h3>
+                <p>Stay reachable for mechanic updates and emergency communication.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Support -->
+    <section class="support-section" id="support">
+        <div class="support-container">
+
+            <div class="support-content">
+                <span>Need Help?</span>
+                <h2>24/7 Roadside Support</h2>
+                <p>
+                    If you are stuck on the road, create a request and share your location.
+                    Our system helps connect you with nearby service providers.
+                </p>
+
+                <div class="support-details">
+                    <div>
+                        <i class="fa-solid fa-phone"></i>
+                        <p>Emergency Helpline</p>
+                        <h3>+91 98765 43210</h3>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-envelope"></i>
+                        <p>Email Support</p>
+                        <h3>support@roadassist.com</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="support-card">
+                <h3>Quick Emergency Request</h3>
+                <p>
+                    Create a request with your current location and issue type.
+                    A mechanic can view and accept your request.
+                </p>
+
+                <a href="request-help.html" class="primary-dashboard-btn">
+                    Request Help Now
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 RoadAssist. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Leaflet Map JS -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/user-dashboard.js"></script>
+</body>
+
+</html>

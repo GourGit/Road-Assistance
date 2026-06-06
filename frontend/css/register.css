@@ -1,0 +1,516 @@
+/* ================= Register Page Professional UI ================= */
+
+.register-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    background: #f8fafc;
+}
+
+/* Left Section */
+.register-left {
+    position: relative;
+    background:
+        linear-gradient(90deg, rgba(2, 8, 23, 0.93), rgba(2, 8, 23, 0.62)),
+        url("../images/mechanic\ image.jpg");
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+    padding: 130px 60px 70px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.register-left::before {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    background: rgba(11, 132, 255, 0.25);
+    border-radius: 50%;
+    top: 110px;
+    left: -80px;
+    filter: blur(6px);
+    animation: floatCircle 6s ease-in-out infinite;
+}
+
+.register-left::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    background: rgba(56, 189, 248, 0.16);
+    border-radius: 50%;
+    bottom: 80px;
+    right: 60px;
+    animation: floatCircle 8s ease-in-out infinite;
+}
+
+.register-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top left, rgba(11, 132, 255, 0.32), transparent 42%);
+}
+
+.register-left-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+    animation: slideInLeft 0.9s ease forwards;
+}
+
+.register-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #dbeafe;
+    background: rgba(14, 165, 233, 0.16);
+    border: 1px solid rgba(14, 165, 233, 0.35);
+    padding: 11px 17px;
+    border-radius: 30px;
+    margin-bottom: 24px;
+    font-weight: 700;
+}
+
+.register-left-content h1 {
+    font-size: 50px;
+    line-height: 1.15;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+.register-left-content p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #e2e8f0;
+    margin-bottom: 34px;
+}
+
+.benefit-list {
+    display: grid;
+    gap: 16px;
+}
+
+.benefit-box {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    padding: 18px;
+    border-radius: 16px;
+    background: rgba(15, 23, 42, 0.58);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px);
+    transition: 0.3s ease;
+}
+
+.benefit-box:hover {
+    transform: translateX(8px);
+    border-color: rgba(11, 132, 255, 0.75);
+}
+
+.benefit-box i {
+    color: #0b84ff;
+    font-size: 24px;
+    margin-top: 4px;
+}
+
+.benefit-box h3 {
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.benefit-box p {
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.6;
+    color: #dbeafe;
+}
+
+/* Right Section */
+.register-right {
+    padding: 125px 35px 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        linear-gradient(135deg, #eff6ff, #ffffff);
+}
+
+.register-card {
+    width: 100%;
+    max-width: 720px;
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 40px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 25px 70px rgba(15, 23, 42, 0.14);
+    animation: slideInRight 0.9s ease forwards;
+}
+
+.register-card-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.register-icon {
+    width: 72px;
+    height: 72px;
+    background: #dbeafe;
+    color: #0b84ff;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin: 0 auto 18px;
+    animation: pulseIcon 2.2s ease-in-out infinite;
+}
+
+.register-card h2 {
+    font-size: 34px;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+.register-card-header p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.role-info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 26px;
+}
+
+.role-info div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f8fafc;
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.role-info i {
+    color: #0b84ff;
+}
+
+/* Form */
+.register-form {
+    width: 100%;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 800;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+.input-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 0 15px;
+    transition: 0.3s ease;
+}
+
+.input-box:hover,
+.input-box:focus-within {
+    background: #ffffff;
+    border-color: #0b84ff;
+    box-shadow: 0 0 0 4px rgba(11, 132, 255, 0.10);
+}
+
+.input-box i {
+    color: #64748b;
+    font-size: 16px;
+}
+
+.input-box input,
+.input-box select {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 15px 0;
+    font-size: 15px;
+    color: #0f172a;
+}
+
+.input-box select {
+    cursor: pointer;
+}
+
+/* Mechanic Fields */
+.mechanic-fields {
+    display: none;
+    margin: 8px 0 22px;
+    padding: 22px;
+    border-radius: 18px;
+    background: #f8fafc;
+    border: 1px solid #dbeafe;
+    animation: fadeDown 0.5s ease forwards;
+}
+
+.mechanic-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #0f172a;
+    font-weight: 800;
+    margin-bottom: 18px;
+}
+
+.mechanic-title i {
+    color: #0b84ff;
+}
+
+.detect-btn {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid #0b84ff;
+    background: #ffffff;
+    color: #0b84ff;
+    font-size: 15px;
+    font-weight: 800;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.detect-btn:hover {
+    background: #0b84ff;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.terms-box {
+    margin: 4px 0 22px;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.terms-box label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.terms-box input {
+    margin-top: 4px;
+    accent-color: #0b84ff;
+}
+
+/* Submit Button */
+.register-submit-btn {
+    width: 100%;
+    padding: 16px 20px;
+    border: none;
+    border-radius: 12px;
+    background: #0077f0;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 14px 34px rgba(0, 119, 240, 0.28);
+    transition: 0.3s ease;
+}
+
+.register-submit-btn:hover {
+    background: #005fc2;
+    transform: translateY(-2px);
+}
+
+/* Divider */
+.register-divider {
+    position: relative;
+    text-align: center;
+    margin: 28px 0 20px;
+}
+
+.register-divider::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    height: 1px;
+    background: #e2e8f0;
+}
+
+.register-divider span {
+    position: relative;
+    background: #ffffff;
+    padding: 0 14px;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.login-account-btn {
+    width: 100%;
+    display: block;
+    text-align: center;
+    padding: 15px 20px;
+    border-radius: 12px;
+    border: 1px solid #0b84ff;
+    color: #0b84ff;
+    text-decoration: none;
+    font-weight: 800;
+    transition: 0.3s ease;
+}
+
+.login-account-btn:hover {
+    background: #0b84ff;
+    color: #ffffff;
+}
+
+.back-home {
+    text-align: center;
+    margin-top: 22px;
+}
+
+.back-home a {
+    color: #475569;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.back-home a:hover {
+    color: #0b84ff;
+}
+
+/* Animations */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-45px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(45px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulseIcon {
+    0% {
+        box-shadow: 0 0 0 0 rgba(11, 132, 255, 0.35);
+    }
+    70% {
+        box-shadow: 0 0 0 16px rgba(11, 132, 255, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(11, 132, 255, 0);
+    }
+}
+
+@keyframes floatCircle {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-22px);
+    }
+}
+
+/* Responsive */
+@media (max-width: 1150px) {
+    .register-page {
+        grid-template-columns: 1fr;
+    }
+
+    .register-left {
+        min-height: 600px;
+        padding: 140px 35px 60px;
+    }
+
+    .register-left-content h1 {
+        font-size: 40px;
+    }
+
+    .register-right {
+        padding: 60px 25px;
+    }
+}
+
+@media (max-width: 700px) {
+    .register-left {
+        padding: 150px 22px 50px;
+    }
+
+    .register-left-content h1 {
+        font-size: 32px;
+    }
+
+    .register-left-content p {
+        font-size: 15px;
+    }
+
+    .register-card {
+        padding: 28px;
+    }
+
+    .form-row,
+    .role-info {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .role-info {
+        gap: 12px;
+    }
+
+    .register-card h2 {
+        font-size: 28px;
+    }
+}

@@ -1,0 +1,339 @@
+/* ================= Login Page Professional UI ================= */
+
+.auth-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    background: #f8fafc;
+}
+
+/* Left Side */
+.auth-left {
+    position: relative;
+    background:
+        linear-gradient(90deg, rgba(2, 8, 23, 0.90), rgba(2, 8, 23, 0.55)),
+        url("../images/hero-bg.png");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 130px 70px 70px;
+    color: #ffffff;
+}
+
+.auth-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top left, rgba(11, 132, 255, 0.35), transparent 40%);
+}
+
+.auth-left-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.auth-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #dbeafe;
+    background: rgba(14, 165, 233, 0.16);
+    border: 1px solid rgba(14, 165, 233, 0.35);
+    padding: 11px 17px;
+    border-radius: 30px;
+    margin-bottom: 24px;
+    font-weight: 700;
+}
+
+.auth-left-content h1 {
+    font-size: 52px;
+    line-height: 1.16;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+.auth-left-content p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #e2e8f0;
+    margin-bottom: 34px;
+}
+
+.auth-features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.auth-features div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(15, 23, 42, 0.52);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 17px;
+    border-radius: 14px;
+    backdrop-filter: blur(8px);
+}
+
+.auth-features i {
+    color: #0b84ff;
+    font-size: 22px;
+}
+
+.auth-features span {
+    font-weight: 600;
+    color: #f8fafc;
+    line-height: 1.4;
+}
+
+/* Right Side */
+.auth-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 130px 35px 55px;
+    background:
+        linear-gradient(135deg, #eff6ff, #ffffff);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 470px;
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 42px;
+    box-shadow: 0 25px 70px rgba(15, 23, 42, 0.14);
+    border: 1px solid #e2e8f0;
+}
+
+.login-icon {
+    width: 72px;
+    height: 72px;
+    background: #dbeafe;
+    color: #0b84ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    font-size: 30px;
+    margin-bottom: 24px;
+}
+
+.login-card h2 {
+    font-size: 32px;
+    color: #0f172a;
+    margin-bottom: 10px;
+}
+
+.login-card > p {
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+/* Form */
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+.input-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 0 15px;
+    transition: 0.3s ease;
+}
+
+.input-box:focus-within {
+    background: #ffffff;
+    border-color: #0b84ff;
+    box-shadow: 0 0 0 4px rgba(11, 132, 255, 0.12);
+}
+
+.input-box i {
+    color: #64748b;
+    font-size: 16px;
+}
+
+.input-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 15px 0;
+    font-size: 15px;
+    color: #0f172a;
+}
+
+/* Options */
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 6px 0 24px;
+    font-size: 14px;
+}
+
+.login-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #475569;
+}
+
+.login-options input {
+    accent-color: #0b84ff;
+}
+
+.login-options a {
+    color: #0b84ff;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* Login Button */
+.auth-submit-btn {
+    width: 100%;
+    padding: 16px 20px;
+    border: none;
+    border-radius: 12px;
+    background: #0077f0;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 14px 34px rgba(0, 119, 240, 0.28);
+    transition: 0.3s ease;
+}
+
+.auth-submit-btn:hover {
+    background: #005fc2;
+    transform: translateY(-2px);
+}
+
+/* Divider */
+.divider {
+    position: relative;
+    text-align: center;
+    margin: 28px 0 20px;
+}
+
+.divider::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    height: 1px;
+    background: #e2e8f0;
+}
+
+.divider span {
+    position: relative;
+    background: #ffffff;
+    padding: 0 14px;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Create Account */
+.create-account-btn {
+    width: 100%;
+    display: block;
+    text-align: center;
+    padding: 15px 20px;
+    border-radius: 12px;
+    border: 1px solid #0b84ff;
+    color: #0b84ff;
+    text-decoration: none;
+    font-weight: 800;
+    transition: 0.3s ease;
+}
+
+.create-account-btn:hover {
+    background: #0b84ff;
+    color: #ffffff;
+}
+
+/* Back Home */
+.back-home {
+    text-align: center;
+    margin-top: 22px;
+}
+
+.back-home a {
+    color: #475569;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.back-home a:hover {
+    color: #0b84ff;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+    .auth-page {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-left {
+        min-height: 520px;
+        padding: 140px 35px 60px;
+    }
+
+    .auth-left-content h1 {
+        font-size: 40px;
+    }
+
+    .auth-right {
+        padding: 55px 25px;
+    }
+}
+
+@media (max-width: 600px) {
+    .auth-left {
+        padding: 150px 22px 50px;
+    }
+
+    .auth-left-content h1 {
+        font-size: 32px;
+    }
+
+    .auth-left-content p {
+        font-size: 15px;
+    }
+
+    .auth-features {
+        grid-template-columns: 1fr;
+    }
+
+    .login-card {
+        padding: 28px;
+    }
+
+    .login-options {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+}

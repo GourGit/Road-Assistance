@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Help - RoadAssist</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/request-help.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fa-solid fa-road"></i>
+                <span>Road<span>Assist</span></span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="user-dashboard.html">Dashboard</a></li>
+                <li><a href="request-help.html" class="active">Request Help</a></li>
+                <li><a href="user-dashboard.html#service-map">Service Map</a></li>
+                <li><a href="user-dashboard.html#my-requests">My Requests</a></li>
+                <li><a href="user-dashboard.html#support">Support</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <button type="button" onclick="logoutRequestHelp()" class="request-logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="request-hero">
+        <div class="request-hero-overlay"></div>
+
+        <div class="request-hero-content">
+            <div class="request-badge">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                Emergency Assistance Request
+            </div>
+
+            <h1>Request Roadside Help Quickly</h1>
+
+            <p>
+                Select your vehicle problem, share your location, and submit a request.
+                Nearby mechanics can view your request and accept the service job.
+            </p>
+
+            <div class="request-hero-actions">
+                <a href="#request-form-section" class="request-primary-btn">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    Fill Request Form
+                </a>
+
+                <button type="button" onclick="detectRequestLocation()" class="request-outline-btn">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                    Detect My Location
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Cards -->
+    <section class="request-services-section">
+        <div class="request-section-heading">
+            <span>Choose Service</span>
+            <h2>What Type of Help Do You Need?</h2>
+            <p>Select a common roadside emergency service. Your selected service will automatically fill the form.</p>
+        </div>
+
+        <div class="request-service-grid">
+
+            <div class="request-service-card" onclick="selectService('Tyre Puncture')">
+                <i class="fa-solid fa-circle-dot"></i>
+                <h3>Tyre Puncture</h3>
+                <p>Flat tyre repair or emergency tyre replacement support.</p>
+            </div>
+
+            <div class="request-service-card" onclick="selectService('Battery Jump Start')">
+                <i class="fa-solid fa-car-battery"></i>
+                <h3>Battery Jump Start</h3>
+                <p>Help for dead battery or vehicle starting issue.</p>
+            </div>
+
+            <div class="request-service-card" onclick="selectService('Towing Service')">
+                <i class="fa-solid fa-truck-pickup"></i>
+                <h3>Towing Service</h3>
+                <p>Move your vehicle safely to a garage or service center.</p>
+            </div>
+
+            <div class="request-service-card" onclick="selectService('Fuel Shortage')">
+                <i class="fa-solid fa-gas-pump"></i>
+                <h3>Fuel Shortage</h3>
+                <p>Emergency fuel support when your vehicle runs out of fuel.</p>
+            </div>
+
+            <div class="request-service-card" onclick="selectService('Engine Issue Support')">
+                <i class="fa-solid fa-gears"></i>
+                <h3>Engine Issue</h3>
+                <p>Basic roadside engine checking and emergency repair support.</p>
+            </div>
+
+            <div class="request-service-card" onclick="selectService('Emergency Support')">
+                <i class="fa-solid fa-headset"></i>
+                <h3>Emergency Support</h3>
+                <p>General emergency roadside help and service assistance.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="request-form-section" id="request-form-section">
+
+        <div class="request-form-container">
+
+            <!-- Left Info -->
+            <div class="request-info-panel">
+                <span>Request Information</span>
+                <h2>Submit Your Roadside Assistance Request</h2>
+
+                <p>
+                    Provide correct contact, vehicle, and location details so that the mechanic
+                    can understand your issue and reach you quickly.
+                </p>
+
+                <div class="request-info-list">
+                    <div>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <h3>Accurate Location</h3>
+                            <p>Use GPS or enter your location manually.</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <h3>Reachable Phone</h3>
+                            <p>Mechanics may call you after accepting the request.</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-car"></i>
+                        <div>
+                            <h3>Vehicle Details</h3>
+                            <p>Vehicle information helps mechanics prepare tools.</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <div>
+                            <h3>Safety First</h3>
+                            <p>Stay away from moving traffic while waiting.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="emergency-note">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <p>
+                        For accidents or medical emergencies, contact local emergency services first.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Form Card -->
+            <div class="request-form-card">
+
+                <div class="form-card-header">
+                    <div class="form-card-icon">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                    </div>
+
+                    <h2>Help Request Form</h2>
+                    <p>Fill the details and submit your emergency request.</p>
+                </div>
+
+                <form onsubmit="submitRequestHelp(event)">
+
+                    <div class="input-group">
+                        <label>Problem Type</label>
+                        <div class="input-box">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                            <select id="problemType" required>
+                                <option value="">Select Problem Type</option>
+                                <option value="Tyre Puncture">Tyre Puncture</option>
+                                <option value="Battery Jump Start">Battery Jump Start</option>
+                                <option value="Towing Service">Towing Service</option>
+                                <option value="Fuel Shortage">Fuel Shortage</option>
+                                <option value="Engine Issue Support">Engine Issue Support</option>
+                                <option value="Emergency Support">Emergency Support</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>Phone Number</label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-phone"></i>
+                                <input type="text" id="phone" placeholder="Enter phone number" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Priority</label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-signal"></i>
+                                <select id="priority" required>
+                                    <option value="Normal">Normal</option>
+                                    <option value="Urgent">Urgent</option>
+                                    <option value="High Emergency">High Emergency</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>Vehicle Type</label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-car-side"></i>
+                                <select id="vehicleType" required>
+                                    <option value="">Select Vehicle</option>
+                                    <option value="Bike">Bike</option>
+                                    <option value="Car">Car</option>
+                                    <option value="SUV">SUV</option>
+                                    <option value="Van">Van</option>
+                                    <option value="Truck">Truck</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Vehicle Number</label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-id-card"></i>
+                                <input type="text" id="vehicleNumber" placeholder="Example: WB12AB1234">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Current Location</label>
+                        <div class="input-box">
+                            <i class="fa-solid fa-map-pin"></i>
+                            <input type="text" id="userLocation" placeholder="Enter location or detect GPS" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>Latitude</label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-location-crosshairs"></i>
+                                <input type="text" id="userLatitude" placeholder="Latitude">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Longitude</label>
+                            <div class="input-box">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                                <input type="text" id="userLongitude" placeholder="Longitude">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="detectRequestLocation()" class="detect-request-btn">
+                        <i class="fa-solid fa-location-dot"></i>
+                        Detect My Current Location
+                    </button>
+
+                    <div class="input-group">
+                        <label>Problem Description</label>
+                        <textarea id="description" placeholder="Describe your issue briefly"></textarea>
+                    </div>
+
+                    <div class="safety-checkbox">
+                        <label>
+                            <input type="checkbox" required>
+                            I confirm that I am in a safe place and my contact/location details are correct.
+                        </label>
+                    </div>
+
+                    <button type="submit" class="submit-request-btn">
+                        Submit Emergency Request
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Safety Tips -->
+    <section class="request-safety-section">
+        <div class="request-section-heading">
+            <span>Before Help Arrives</span>
+            <h2>Roadside Safety Tips</h2>
+            <p>Follow these important safety steps while waiting for assistance.</p>
+        </div>
+
+        <div class="safety-grid">
+
+            <div class="safety-card">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <h3>Turn On Hazard Lights</h3>
+                <p>Alert other drivers that your vehicle is stopped.</p>
+            </div>
+
+            <div class="safety-card">
+                <i class="fa-solid fa-road"></i>
+                <h3>Move To Safe Side</h3>
+                <p>Park on the roadside shoulder away from traffic.</p>
+            </div>
+
+            <div class="safety-card">
+                <i class="fa-solid fa-phone-volume"></i>
+                <h3>Stay Reachable</h3>
+                <p>Keep your phone available for mechanic communication.</p>
+            </div>
+
+            <div class="safety-card">
+                <i class="fa-solid fa-location-dot"></i>
+                <h3>Share Correct Location</h3>
+                <p>Allow GPS access or enter a clear landmark.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Support CTA -->
+    <section class="request-support-section">
+        <div class="request-support-container">
+            <div>
+                <span>Need urgent help?</span>
+                <h2>RoadAssist Emergency Support</h2>
+                <p>
+                    Submit your request and track the status from your dashboard.
+                    A mechanic can accept the job and update the progress.
+                </p>
+            </div>
+
+            <div class="support-mini-card">
+                <h3>24/7 Support</h3>
+                <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
+                <p><i class="fa-solid fa-envelope"></i> support@roadassist.com</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 RoadAssist. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/request-help.js"></script>
+</body>
+</html>

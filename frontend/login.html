@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - RoadAssist</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fa-solid fa-road"></i>
+                <span>Road<span>Assist</span></span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About Us</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#how-it-works">How It Works</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <a href="login.html" class="login-btn">Login</a>
+                <a href="register.html" class="register-btn">Register</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Login Page -->
+    <section class="auth-page">
+
+        <div class="auth-left">
+            <div class="auth-overlay"></div>
+
+            <div class="auth-left-content">
+                <div class="auth-badge">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Secure Roadside Assistance Login
+                </div>
+
+                <h1>Welcome Back to RoadAssist</h1>
+
+                <p>
+                    Login to request emergency roadside help, track your assistance status,
+                    or manage your mechanic service requests in one secure platform.
+                </p>
+
+                <div class="auth-features">
+                    <div>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>GPS-based assistance request</span>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                        <span>Connect with nearby mechanics</span>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-route"></i>
+                        <span>Track request status in real time</span>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-star"></i>
+                        <span>Rate and review completed service</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="auth-right">
+            <div class="login-card">
+                <div class="login-icon">
+                    <i class="fa-solid fa-user-lock"></i>
+                </div>
+
+                <h2>Account Login</h2>
+                <p>Enter your registered email and password to continue.</p>
+
+                <form onsubmit="loginUser(event)">
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <div class="input-box">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" id="email" placeholder="Enter your email" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Password</label>
+                        <div class="input-box">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="password" placeholder="Enter your password" required>
+                        </div>
+                    </div>
+
+                    <div class="login-options">
+                        <label>
+                            <input type="checkbox">
+                            Remember me
+                        </label>
+
+                        <a href="#">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="auth-submit-btn">
+                        Login Now <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <div class="divider">
+                    <span>New to RoadAssist?</span>
+                </div>
+
+                <a href="register.html" class="create-account-btn">
+                    Create New Account
+                </a>
+
+                <p class="back-home">
+                    <a href="index.html">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Back to Home
+                    </a>
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <script src="js/script.js"></script>
+    <!-- <script src="./js/test-auth.js"></script> -->
+</body>
+</html>
